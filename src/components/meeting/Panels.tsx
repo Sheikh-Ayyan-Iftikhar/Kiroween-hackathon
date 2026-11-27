@@ -10,6 +10,7 @@ import { useMeta } from "@/stores/meta-store";
 import { canUse } from "@/lib/plans";
 import { btn, btn2, field, fmt } from "@/lib/ui";
 import { Frankie } from "@/components/Frankie";
+import { Brain } from "@/components/Brain";
 
 const TABS = [["transcript", "Transcript"], ["summary", "Summary"], ["voice", "Spoken recap"], ["chat", "Chat"]] as const;
 type Tab = (typeof TABS)[number][0];
@@ -93,6 +94,7 @@ function SummaryPanel({ meetingId }: { meetingId: string }) {
     <div className="space-y-4 overflow-y-auto text-sm">
       <div className="flex items-center gap-3">
         <button className={btn} onClick={gen} disabled={thinking}>{thinking ? "Thinking..." : summary ? "Regenerate summary" : "Generate summary"}</button>
+        {thinking && <Brain size={40} />}
         {thinking && <Frankie mood="thinking" size={40} />}
         {celebrate && <Frankie mood="celebrate" size={40} />}
       </div>

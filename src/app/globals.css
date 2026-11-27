@@ -32,13 +32,28 @@ body { font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: 
 .surface { background: var(--color-obsidian); border: 1px solid var(--color-line); border-radius: var(--radius-card); }
 .surface-raised { background: var(--color-elevated); border: 1px solid var(--color-line); border-radius: var(--radius-card); }
 
-/* Atmosphere: layered fog + a single crimson glow. Subtle, no blood/skulls. */
+/* Atmosphere: layered animated fog + crimson glow + flicker. */
 body {
-  background-image:
-    radial-gradient(70rem 34rem at 50% -14rem, rgba(139, 38, 56, 0.22), transparent 70%),
-    radial-gradient(50rem 28rem at 90% 10%, rgba(167, 139, 250, 0.08), transparent 70%);
+  background:
+    radial-gradient(70rem 34rem at 50% -14rem, rgba(196, 61, 79, 0.28), transparent 70%),
+    radial-gradient(50rem 28rem at 90% 10%, rgba(167, 139, 250, 0.10), transparent 70%),
+    #08090b;
   background-attachment: fixed;
 }
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(40rem 20rem at 20% 80%, rgba(196, 61, 79, 0.06), transparent 70%),
+    radial-gradient(30rem 15rem at 80% 20%, rgba(167, 139, 250, 0.05), transparent 70%);
+  animation: fog 18s ease-in-out infinite alternate;
+  opacity: 0.7;
+}
+@keyframes fog { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(-2%,1%) scale(1.05); } }
+@keyframes flicker { 0%,100% { opacity: 1; } 92% { opacity: 1; } 93% { opacity: 0.85; } 94% { opacity: 1; } 97% { opacity: 0.9; } 98% { opacity: 1; } }
 
 /* Grain overlay (one dealt texture on the page) */
 body::before {
@@ -96,6 +111,7 @@ h1, h2 { letter-spacing: 0.01em; }
 
 /* Spectral glow text for dealt moments */
 .glow { text-shadow: 0 0 24px rgba(167, 139, 250, 0.35); }
+.flicker { animation: flicker 7s infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }

@@ -7,6 +7,7 @@ import { useAuth } from "@/stores/auth-store";
 import { useMeta } from "@/stores/meta-store";
 import { useToast } from "@/stores/toast-store";
 import { btn, btn2, field } from "@/lib/ui";
+import { Frankie } from "@/components/Frankie";
 
 export default function Dashboard() {
   const { meetings, summaries, transcripts, addMeeting } = useApp();
@@ -30,7 +31,13 @@ export default function Dashboard() {
   const stats = [["Meetings", meetings.length], ["Upcoming", meetings.filter((m) => m.status === "upcoming").length], ["Transcripts", Object.keys(transcripts).length], ["Open action items", open]];
   return (
     <Shell>
-      <PageTitle title={`Welcome, ${user?.name.split(" ")[0]}`} hint="Every meeting leaves a trace. Start one, and the room remembers it." />
+      <div className="mb-6 flex items-center gap-4">
+        <Frankie mood="idle" size={56} />
+        <div>
+          <h1 className="font-display text-3xl">THE EXPERIMENT NEVER ENDS.</h1>
+          <p className="mt-1 text-sm text-muted">Every meeting leaves something behind.</p>
+        </div>
+      </div>
       <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">{stats.map(([l, n]) => <div key={l} className="surface p-4"><dt className="text-sm text-muted">{l}</dt><dd className="mt-1 font-display text-3xl">{n}</dd></div>)}</dl>
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_2fr]">
         <form className="surface h-fit space-y-3 p-5" onSubmit={(e) => { e.preventDefault(); create(false); }}>

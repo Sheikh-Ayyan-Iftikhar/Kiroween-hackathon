@@ -4,6 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff, Video, VideoOff, ScreenShare, PhoneOff } from "lucide-react";
 import { Shell } from "@/components/layout/Shell";
+import { Frankie } from "@/components/Frankie";
 import { Panels } from "@/components/meeting/Panels";
 import { useApp, NO_ENTRIES } from "@/stores/app-store";
 import { useAuth } from "@/stores/auth-store";
@@ -42,6 +43,12 @@ export default function Room() {
         </div>
         <span className="rounded-md border border-spectral/30 px-2.5 py-1 text-xs text-spectral">Demo room: other participants, camera and screen share are simulated</span>
       </header>
+      {live && (
+        <div className="mb-4 flex items-center gap-3 rounded-md border border-toxic/30 bg-toxic/5 px-3 py-2">
+          <Frankie mood="thinking" size={36} />
+          <span className="font-mono text-xs tracking-[0.2em] text-toxic">EXPERIMENT IN PROGRESS</span>
+        </div>
+      )}
       {share && <p role="status" className="mb-3 rounded-md border border-line bg-obsidian px-3 py-2 text-sm text-muted">Screen share is on (simulated). Nothing is captured or sent.</p>}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_26rem]">
         <section aria-label="Participants" className="min-w-0">

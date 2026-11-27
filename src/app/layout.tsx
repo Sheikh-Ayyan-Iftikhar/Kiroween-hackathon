@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cinzel, Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/layout/Toaster";
+import { Awakening } from "@/components/Awakening";
 
 const cinzel = Cinzel({
   subsets: ["latin"],
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-elevated focus:px-4 focus:py-2">
           Skip to content
         </a>
+        <Awakening />
         <main id="main">{children}</main>
         <Toaster />
       </body>

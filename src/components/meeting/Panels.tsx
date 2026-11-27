@@ -9,6 +9,7 @@ import { createRecognizer, ttsSupported } from "@/lib/speech";
 import { useMeta } from "@/stores/meta-store";
 import { canUse } from "@/lib/plans";
 import { btn, btn2, field, fmt } from "@/lib/ui";
+import { Frankie } from "@/components/Frankie";
 
 const TABS = [["transcript", "Transcript"], ["summary", "Summary"], ["voice", "Spoken recap"], ["chat", "Chat"]] as const;
 type Tab = (typeof TABS)[number][0];
@@ -82,11 +83,20 @@ function SummaryPanel({ meetingId }: { meetingId: string }) {
   const { setSummary, toggleItem } = useApp();
   const [q, setQ] = useState("");
   const [reply, setReply] = useState("");
+  const [thinking, setThinking] = useState(false);
+  const [celebrate, setCelebrate] = useState(false);
   if (!entries.length) return <p className="text-sm text-muted">Nothing to summarize yet. Record or load a transcript first.</p>;
   const moments = summary ? entries.filter((e) => summary.decisions.some((d) => e.text.includes(d)) || summary.actionItems.some((a) => a.sourceEntryId === e.id)) : [];
+  const gen = () => { setThinking(true); setTimeout(() => { setSummary(summarize(meetingId, entries)); setThinking(false); }, 600); };
+  const done = (id: string) => { toggleItem(meetingId, id); setCelebrate(true); setTimeout(() => setCelebrate(false), 1200); };
   return (
     <div className="space-y-4 overflow-y-auto text-sm">
-      <button className={btn} onClick={() => setSummary(summarize(meetingId, entries))}>{summary ? "Regenerate summary" : "Generate summary"}</button>
+      <div className="flex items-center gap-3">
+        <button className={btn} onClick={gen} disabled={thinking}>{thinking ? "Thinking..." : summary ? "Regenerate summary" : "Generate summary"}</button>
+        {thinking && <Frankie mood="thinking" size={40} />}
+        {celebrate && <Frankie mood="celebrate" size={40} />}
+      </div>
+      {thinking && <p className="text-xs text-muted italic">LET ME BORROW A FEW NEURONS...</p>}
       {summary && (<>
         <p className="text-xs text-spectral">Demo output: generated locally from this transcript by keyword rules. No AI service is used.</p>
         <section><h3 className="font-medium">Short summary</h3><p className="text-muted">{summary.short}</p></section>
@@ -94,7 +104,7 @@ function SummaryPanel({ meetingId }: { meetingId: string }) {
         <section><h3 className="font-medium">Decisions</h3><ul className="list-disc pl-5 text-muted">{summary.decisions.map((d) => <li key={d}>{d}</li>)}{!summary.decisions.length && <li>None found.</li>}</ul></section>
         <section><h3 className="font-medium">Action items</h3>
           <ul className="space-y-1">{summary.actionItems.map((a) => (
-            <li key={a.id}><label className="flex min-h-11 items-start gap-2"><input type="checkbox" checked={a.done} onChange={() => toggleItem(meetingId, a.id)} className="mt-1" /><span className={a.done ? "text-muted line-through" : ""}><b>{a.assignee}</b>: {a.task}</span></label></li>
+            <li key={a.id}><label className="flex min-h-11 items-start gap-2"><input type="checkbox" checked={a.done} onChange={() => done(a.id)} className="mt-1" /><span className={a.done ? "text-muted line-through" : ""}><b>{a.assignee}</b>: {a.task}</span></label></li>
           ))}{!summary.actionItems.length && <li className="text-muted">None found.</li>}</ul></section>
         <section><h3 className="font-medium">Important moments</h3><ul className="text-muted">{moments.map((m) => <li key={m.id}>{fmt(m.atSec)} · {m.speaker}: {m.text}</li>)}</ul></section>
         <section><h3 className="font-medium">Ask about this meeting</h3>

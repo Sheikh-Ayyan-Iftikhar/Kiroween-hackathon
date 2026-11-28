@@ -289,7 +289,7 @@ function Moon() {
 
 function Stars() {
   const geo = useMemo(() => {
-    const count = 420;
+    const count = 180;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       const r = 70 + Math.random() * 40;
@@ -353,7 +353,7 @@ function Lightning({ position = [0, 22, -18] as [number, number, number] }) {
 }
 
 function Dust() {
-  const geo = useDust(260, 10, 5);
+  const geo = useDust(120, 10, 5);
   const ref = useRef<THREE.Points>(null!);
   useFrame((state) => {
     if (ref.current) ref.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.08) * 0.03;
@@ -1313,14 +1313,14 @@ function MeetingScene() {
 export function MansionCanvas({ variant = "journey", entering = false }: { variant?: Variant; entering?: boolean }) {
   return (
     <Canvas
-      dpr={[1, 1.5]}
-      gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
-      camera={{ position: variant === "meeting" ? [0, 3.1, 8] : [0, 2.6, 9], fov: 55, near: 0.1, far: 140 }}
+      dpr={[1, 1.15]}
+      gl={{ antialias: false, alpha: false, powerPreference: "high-performance", stencil: false, depth: true }}
+      camera={{ position: variant === "meeting" ? [0, 3.1, 8] : [0, 2.6, 9], fov: 55, near: 0.1, far: 120 }}
       onCreated={({ gl, scene }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.15;
+        gl.toneMappingExposure = 1.1;
         gl.setClearColor("#05060a");
-        scene.fog = new THREE.Fog("#05060a", 6, 34);
+        scene.fog = new THREE.Fog("#05060a", 7, 32);
       }}
     >
       {variant === "entry" && <EntryScene entering={entering} />}

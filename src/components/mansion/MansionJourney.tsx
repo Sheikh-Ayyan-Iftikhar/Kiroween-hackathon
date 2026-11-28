@@ -11,6 +11,17 @@ const MansionCanvas = dynamic(() => import("./MansionCanvas").then((m) => m.Mans
 
 const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 
+function ProgressBar() {
+  const progress = useMansion((s) => s.progress);
+  return (
+    <div
+      className="pointer-events-none fixed bottom-0 left-0 z-30 h-px bg-gradient-to-r from-blood/70 via-blood/30 to-transparent transition-[width] duration-150"
+      style={{ width: `${Math.round(progress * 1000) / 10}%` }}
+      aria-hidden="true"
+    />
+  );
+}
+
 export function MansionJourney() {
   const ref = useRef<HTMLDivElement>(null);
   const lastProgress = useRef<number | null>(null);
@@ -18,7 +29,6 @@ export function MansionJourney() {
   const [chapter, setChapter] = useState(0);
   const [ready, setReady] = useState(false);
 
-  const progress = useMansion((s) => s.progress);
   const setProgress = useMansion((s) => s.setProgress);
   const setChapterStore = useMansion((s) => s.setChapter);
   const scaresEnabled = useMansion((s) => s.scaresEnabled);
@@ -66,9 +76,11 @@ export function MansionJourney() {
     const total = el.offsetHeight - window.innerHeight;
     const p = total > 0 ? clamp(-rect.top / total) : 0;
     const c = Math.min(CHAPTERS.length - 1, Math.floor(p * CHAPTERS.length));
-    setProgress(p);
-    setChapter(c);
-    setChapterStore(c);
+    const prevStore = useMansion.getState().progress;
+    if (Math.abs(prevStore - p) > 0.002) setProgress(p);
+    setChapter((prev) => (prev === c ? prev : c));
+    const prevChapter = useMansion.getState().chapter;
+    if (prevChapter !== c) setChapterStore(c);
 
     const inView = rect.top < window.innerHeight * 0.9 && rect.bottom > window.innerHeight * 0.1;
     if (!ready || !inView || !scaresEnabled || reducedMotion) {
@@ -192,11 +204,7 @@ export function MansionJourney() {
         </button>
       </div>
 
-      <div
-        className="pointer-events-none fixed bottom-0 left-0 z-30 h-px bg-gradient-to-r from-blood/70 via-blood/30 to-transparent transition-[width] duration-150"
-        style={{ width: `${Math.round(progress * 100)}%` }}
-        aria-hidden="true"
-      />
+      <ProgressBar />
 
       <ScareOverlay />
     </section>

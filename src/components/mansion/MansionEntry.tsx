@@ -26,10 +26,12 @@ export function MansionEntry() {
     setEntering(true);
     useMansion.getState().resetJourney();
     initAudio();
-    setAudioMuted(false);
-    setSoundEnabled(true);
-    startAmbient();
-    playGate();
+    const soundOn = useMansion.getState().soundEnabled;
+    setAudioMuted(!soundOn);
+    if (soundOn) {
+      startAmbient();
+      playGate();
+    }
     const behaviour: ScrollBehavior = reduced ? "auto" : "smooth";
     timers.current.push(
       window.setTimeout(() => {

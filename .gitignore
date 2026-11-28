@@ -5,3 +5,5 @@ out
 *.tsbuildinfo
 next-env.d.ts
 # NOTE: never ignore .kiro/ (hackathon requirement)
+
+.vercel

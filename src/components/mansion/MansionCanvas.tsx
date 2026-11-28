@@ -83,7 +83,7 @@ function portraitTexture(terror: boolean) {
   ctx.fill();
 
   // face
-  ctx.fillStyle = terror ? "#8e8078" : "#c0b0a0";
+  ctx.fillStyle = terror ? "#7a746f" : "#c0b0a0";
   ctx.beginPath();
   ctx.ellipse(128, 150, 60, 82, 0, 0, Math.PI * 2);
   ctx.fill();
@@ -108,17 +108,32 @@ function portraitTexture(terror: boolean) {
   ctx.fill();
 
   // eyes
-  ctx.fillStyle = "#0a0709";
+  ctx.fillStyle = terror ? "#020103" : "#0a0709";
   ctx.beginPath();
-  ctx.ellipse(100, 138, 17, 12, 0, 0, Math.PI * 2);
-  ctx.ellipse(156, 138, 17, 12, 0, 0, Math.PI * 2);
+  ctx.ellipse(100, 138, terror ? 20 : 17, terror ? 15 : 12, 0, 0, Math.PI * 2);
+  ctx.ellipse(156, 138, terror ? 20 : 17, terror ? 15 : 12, 0, 0, Math.PI * 2);
   ctx.fill();
   if (terror) {
-    ctx.fillStyle = "#c43d4f";
+    const eg = ctx.createRadialGradient(100, 138, 0, 100, 138, 8);
+    eg.addColorStop(0, "#fff0f0");
+    eg.addColorStop(0.35, "#ff2d42");
+    eg.addColorStop(1, "#4a0008");
+    ctx.fillStyle = eg;
     ctx.beginPath();
-    ctx.arc(100, 138, 4, 0, Math.PI * 2);
-    ctx.arc(156, 138, 4, 0, Math.PI * 2);
+    ctx.arc(100, 138, 5.5, 0, Math.PI * 2);
+    ctx.arc(156, 138, 5.5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = "#120004";
+    ctx.beginPath();
+    ctx.arc(100, 138, 1.8, 0, Math.PI * 2);
+    ctx.arc(156, 138, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(120, 10, 20, 0.7)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(76, 150); ctx.lineTo(84, 158); ctx.lineTo(78, 170);
+    ctx.moveTo(180, 150); ctx.lineTo(172, 158); ctx.lineTo(178, 170);
+    ctx.stroke();
   } else {
     ctx.fillStyle = "#d8cfc2";
     ctx.beginPath();
@@ -138,20 +153,40 @@ function portraitTexture(terror: boolean) {
 
   // mouth
   if (terror) {
-    ctx.fillStyle = "#12060a";
+    ctx.fillStyle = "#080205";
     ctx.beginPath();
-    ctx.ellipse(128, 222, 34, 20, 0, 0, Math.PI * 2);
+    ctx.ellipse(128, 224, 40, 24, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#e3d8c6";
-    for (let i = 0; i < 7; i++) {
-      const x = 100 + i * 9;
+    ctx.strokeStyle = "#5a121a";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.ellipse(128, 224, 40, 24, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = "#e5dac8";
+    for (let i = 0; i < 9; i++) {
+      const x = 92 + i * 8;
+      const h = i % 2 === 0 ? 18 : 14;
       ctx.beginPath();
       ctx.moveTo(x, 210);
-      ctx.lineTo(x + 4, 224);
+      ctx.lineTo(x + 4, 210 + h);
       ctx.lineTo(x + 8, 210);
       ctx.closePath();
       ctx.fill();
     }
+    for (let i = 0; i < 7; i++) {
+      const x = 98 + i * 9;
+      ctx.beginPath();
+      ctx.moveTo(x, 238);
+      ctx.lineTo(x + 4, 224);
+      ctx.lineTo(x + 8, 238);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.strokeStyle = "rgba(143, 29, 44, 0.9)";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(104, 236); ctx.quadraticCurveTo(102, 256, 106, 276); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(152, 236); ctx.quadraticCurveTo(154, 254, 150, 272); ctx.stroke();
   } else {
     ctx.strokeStyle = "rgba(70, 35, 38, 0.9)";
     ctx.lineWidth = 3;
@@ -162,9 +197,9 @@ function portraitTexture(terror: boolean) {
   }
 
   // cracks
-  ctx.strokeStyle = "rgba(20, 12, 14, 0.7)";
+  ctx.strokeStyle = terror ? "rgba(40, 8, 12, 0.8)" : "rgba(20, 12, 14, 0.7)";
   ctx.lineWidth = 1.2;
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < (terror ? 14 : 8); i++) {
     let x = 20 + Math.random() * 216;
     let y = 20 + Math.random() * 300;
     ctx.beginPath();
@@ -175,6 +210,14 @@ function portraitTexture(terror: boolean) {
       ctx.lineTo(x, y);
     }
     ctx.stroke();
+  }
+  if (terror) {
+    ctx.strokeStyle = "rgba(120, 16, 28, 0.85)";
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = "round";
+    [[78, 150, 74, 182], [162, 150, 166, 180], [120, 252, 118, 286]].forEach(([x1, y1, x2, y2]) => {
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo((x1+x2)/2+4, (y1+y2)/2, x2, y2); ctx.stroke();
+    });
   }
   return toTexture(c);
 }

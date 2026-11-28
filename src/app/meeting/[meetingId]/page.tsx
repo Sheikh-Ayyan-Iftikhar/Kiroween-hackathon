@@ -6,6 +6,7 @@ import { Mic, MicOff, Video, VideoOff, ScreenShare, PhoneOff } from "lucide-reac
 import { Shell } from "@/components/layout/Shell";
 import { Frankie } from "@/components/Frankie";
 import { Panels } from "@/components/meeting/Panels";
+import { MeetingBackdrop } from "@/components/mansion/MeetingBackdrop";
 import { useApp, NO_ENTRIES } from "@/stores/app-store";
 import { useAuth } from "@/stores/auth-store";
 import { useToast } from "@/stores/toast-store";
@@ -19,6 +20,7 @@ export default function Room() {
   const setStatus = useApp((s) => s.setStatus);
   const user = useAuth((s) => s.user);
   const [mic, setMic] = useState(true); const [cam, setCam] = useState(false); const [share, setShare] = useState(false);
+  const [chamber, setChamber] = useState(true);
   // Active speaker: highlight whoever just added a transcript entry, for 4 seconds
   const [active, setActive] = useState<string | null>(null);
   const prev = useRef(entries.length);
@@ -36,12 +38,22 @@ export default function Room() {
   const live = meeting.status === "live";
   return (
     <Shell>
+      {chamber && <MeetingBackdrop />}
+      <div className="meeting-content">
       <header className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="mr-auto min-w-0">
           <h1 className="blood-heading truncate font-display text-2xl">{meeting.title}</h1>
           <p className="mt-0.5 flex items-center gap-2 text-sm text-muted"><span className={`size-2 rounded-full ${live ? "bg-ok" : "bg-muted"}`} aria-hidden />{meeting.status} · {meeting.durationMin} min · ID {meeting.id}</p>
         </div>
         <span className="rounded-md border border-spectral/30 px-2.5 py-1 text-xs text-spectral">Demo room: other participants, camera and screen share are simulated</span>
+        <button
+          type="button"
+          className="min-h-11 rounded-md border border-line bg-obsidian px-3 text-xs text-muted transition hover:border-blood/50 hover:text-ink"
+          aria-pressed={chamber}
+          onClick={() => setChamber(!chamber)}
+        >
+          Chamber view {chamber ? "on" : "off"}
+        </button>
       </header>
       {live && (
         <div className="mb-4 flex items-center gap-3 rounded-md border border-blood/40 bg-blood/5 px-3 py-2">
@@ -79,6 +91,7 @@ export default function Room() {
           </div>
         </section>
         <Panels meetingId={meeting.id} userName={people[0].n} />
+      </div>
       </div>
     </Shell>
   );

@@ -14,7 +14,8 @@ export default function LoginPage() {
     const r = tryLogin(e);
     if (!r.user) return setError(r.error ?? "");
     loginAs(r.user);
-    router.push(r.user.role === "admin" ? "/admin" : "/dashboard");
+    const next = new URLSearchParams(window.location.search).get("next");
+    router.push(next && next.startsWith("/") ? next : r.user.role === "admin" ? "/admin" : "/dashboard");
   };
   return (
     <section className="mx-auto max-w-md px-6 py-20">

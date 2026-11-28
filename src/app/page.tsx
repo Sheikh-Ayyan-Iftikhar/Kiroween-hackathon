@@ -4,6 +4,8 @@ import { summarize } from "@/lib/summarize";
 import { fmt, btn, btn2 } from "@/lib/ui";
 import { PLANS } from "@/lib/plans";
 import { Pumpkin } from "@/components/BloodVeil";
+import { MansionEntry } from "@/components/mansion/MansionEntry";
+import { MansionJourney } from "@/components/mansion/MansionJourney";
 
 const entries = SAMPLE.map((e) => ({ ...e, meetingId: "landing", source: "sample" as const }));
 const sum = summarize("landing", entries);
@@ -16,51 +18,8 @@ const steps = [
 export default function Home() {
   return (
     <div>
-      <header className="mx-auto flex max-w-6xl items-center gap-3 px-6 py-5 sm:gap-6" data-enter>
-        <Link href="/" className="font-display text-xl glow">Frankenstein</Link>
-        <nav aria-label="Main" className="mr-auto hidden gap-5 text-sm text-muted sm:flex">
-          <Link className="hover:text-ink transition" href="/features">Features</Link>
-          <Link className="hover:text-ink transition" href="/pricing">Pricing</Link>
-        </nav>
-        <Link className="text-sm text-muted hover:text-ink transition sm:ml-0" href="/login">Log in</Link>
-        <Link className={btn} href="/signup">Try the demo</Link>
-      </header>
-
-      <section className="mx-auto grid min-h-[88svh] max-w-6xl items-center gap-12 px-6 pb-24 pt-12 lg:grid-cols-[1fr_1.05fr]">
-        <div data-enter>
-          <p className="text-xs uppercase tracking-[0.24em] text-muted">Kiroween 2026 · Halloween build</p>
-          <h1 className="blood-heading mt-4 font-display text-5xl leading-[1.05] md:text-6xl">Every meeting leaves a trace.</h1>
-          <p className="mt-6 max-w-md text-lg text-muted">Frankenstein listens, recovers the decisions and action items, and reads the meeting back to you.</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link className={btn} href="/signup">Open the demo</Link>
-            <Link className={btn2} href="/features">See how it works</Link>
-          </div>
-          <p className="mt-6 text-xs text-muted">Frontend prototype. Runs in your browser; nothing is uploaded.</p>
-        </div>
-        <div className="surface-raised rise overflow-hidden rounded-[var(--radius-card)] border border-line" aria-label="Product preview" data-enter="2">
-          <div className="flex items-center justify-between border-b border-line px-4 py-2.5 text-sm">
-            <span>Beta launch planning</span>
-            <span className="text-xs text-spectral">Sample data</span>
-          </div>
-          <div className="grid sm:grid-cols-[1fr_1.2fr]">
-            <ul className="grid grid-cols-2 gap-2 border-b border-line p-3 sm:border-b-0 sm:border-r">
-              {["Mina", "Ari", "Noor", "Dev"].map((n, i) => (
-                <li key={n} className={`flex aspect-video items-center justify-center rounded-md border bg-obsidian font-display transition ${i === 1 ? "border-spectral" : "border-line"} hover:border-spectral/60`}>
-                  {n[0]}
-                </li>
-              ))}
-            </ul>
-            <ul className="space-y-2 p-3 text-xs">
-              {entries.slice(1, 4).map((e) => (
-                <li key={e.id} className="rounded-md bg-obsidian p-2 transition hover:bg-elevated">
-                  <span className="text-muted">{fmt(e.atSec)} · {e.speaker}</span>
-                  <p className="mt-0.5">{e.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <MansionEntry />
+      <MansionJourney />
 
       <section className="border-y border-line bg-lab/60">
         <div className="mx-auto grid min-h-[60svh] max-w-6xl items-center gap-px px-6 md:grid-cols-3">

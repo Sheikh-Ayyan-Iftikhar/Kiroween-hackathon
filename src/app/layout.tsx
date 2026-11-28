@@ -3,6 +3,7 @@ import { Cinzel, Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/layout/Toaster";
 import { Awakening } from "@/components/Awakening";
+import { BloodVeil } from "@/components/BloodVeil";
 
 const cinzel = Cinzel({
   subsets: ["latin"],
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Awakening />
+        <BloodVeil />
         <main id="main">{children}</main>
         <Toaster />
       </body>

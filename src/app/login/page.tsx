@@ -19,7 +19,7 @@ export default function LoginPage() {
   return (
     <section className="mx-auto max-w-md px-6 py-20">
       <Link href="/" className="font-display text-xl">Frankenstein</Link>
-      <h1 className="mt-8 font-display text-4xl">Log in</h1>
+      <h1 className="blood-heading mt-8 font-display text-4xl">Log in</h1>
       <p className="mt-2 text-sm text-muted">Demo sign-in. There are no passwords and no real authentication.</p>
       <form onSubmit={(e) => { e.preventDefault(); submit(email); }}>
         <label htmlFor="email" className="mt-8 block text-sm">Email</label>

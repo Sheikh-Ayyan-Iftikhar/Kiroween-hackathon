@@ -34,7 +34,7 @@ export default function Dashboard() {
       <div className="mb-6 flex items-center gap-4">
         <Frankie mood="idle" size={56} />
         <div>
-          <h1 className="font-display text-3xl">THE EXPERIMENT NEVER ENDS.</h1>
+          <h1 className="blood-heading font-display text-3xl">THE EXPERIMENT NEVER ENDS.</h1>
           <p className="mt-1 text-sm text-muted">Every meeting leaves something behind.</p>
         </div>
       </div>

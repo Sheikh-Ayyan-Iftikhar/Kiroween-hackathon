@@ -7,7 +7,7 @@ export default function Forgot() {
   const [email, setEmail] = useState(""); const [sent, setSent] = useState(false);
   return (
     <section className="mx-auto max-w-md px-6 py-20">
-      <h1 className="font-display text-4xl">Reset password</h1>
+      <h1 className="blood-heading font-display text-4xl">Reset password</h1>
       {sent ? <p className="mt-6 rounded-md border border-line p-4 text-sm" role="status">Demo only: no email was sent because there are no passwords. Log in with an account email directly.</p> : (
         <form className="mt-6 space-y-4" onSubmit={(e) => { e.preventDefault(); if (/\S+@\S+\.\S+/.test(email)) setSent(true); }}>
           <label htmlFor="e" className="block text-sm">Email</label>

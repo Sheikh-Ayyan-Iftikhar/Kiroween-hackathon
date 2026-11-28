@@ -36,7 +36,7 @@ export default function Pricing() {
   return (
     <section className="mx-auto max-w-4xl px-6 py-16">
       <Link href="/" className="font-display text-xl">Frankenstein</Link>
-      <h1 className="mt-8 font-display text-4xl">Plans</h1>
+      <h1 className="blood-heading mt-8 font-display text-4xl">Plans</h1>
       <p className="mb-8 mt-2 text-sm text-muted">Simulated upgrade. No payment is taken.</p>
       <Plans />
     </section>

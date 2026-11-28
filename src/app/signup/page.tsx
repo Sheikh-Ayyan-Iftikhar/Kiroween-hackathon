@@ -23,7 +23,7 @@ export default function Signup() {
   };
   return (
     <section className="mx-auto max-w-md px-6 py-20">
-      <h1 className="font-display text-4xl">Create a demo account</h1>
+      <h1 className="blood-heading font-display text-4xl">Create a demo account</h1>
       <p className="mt-2 text-sm text-muted">Stored only in this browser. No password, no email is sent.</p>
       <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
         {(["name", "email"] as const).map((k) => (

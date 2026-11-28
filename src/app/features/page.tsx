@@ -9,7 +9,7 @@ export default function Features() {
   return (
     <section className="mx-auto max-w-3xl px-6 py-20">
       <Link href="/" className="font-display text-xl">Frankenstein</Link>
-      <h1 className="mt-8 font-display text-4xl">What Frankenstein does</h1>
+      <h1 className="blood-heading mt-8 font-display text-4xl">What Frankenstein does</h1>
       <dl className="mt-10 space-y-6">{items.map(([t, d], i) => <div key={t} className="surface p-5 link-card" data-enter={String(i + 1)}><dt className="font-medium text-spectral">{t}</dt><dd className="mt-1 text-muted">{d}</dd></div>)}</dl>
       <Link href="/pricing" className="link mt-8 inline-block">See plans</Link>
     </section>

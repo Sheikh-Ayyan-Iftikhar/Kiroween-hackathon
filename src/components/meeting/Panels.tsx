@@ -21,7 +21,7 @@ export function Panels({ meetingId, userName }: { meetingId: string; userName: s
     <aside className="surface flex min-h-[30rem] flex-col p-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-8rem)]">
       <div role="tablist" aria-label="Meeting panels" className="mb-4 flex gap-1 overflow-x-auto border-b border-line">
         {TABS.map(([id, label]) => (
-          <button key={id} id={`tab-${id}`} role="tab" aria-selected={tab === id} aria-controls="panel" onClick={() => setTab(id)} className={`-mb-px min-h-11 whitespace-nowrap border-b-2 px-3 text-sm transition ${tab === id ? "border-spectral text-ink" : "border-transparent text-muted hover:text-ink"}`}>{label}</button>
+          <button key={id} id={`tab-${id}`} role="tab" aria-selected={tab === id} aria-controls="panel" onClick={() => setTab(id)} className={`-mb-px min-h-11 whitespace-nowrap border-b-2 px-3 text-sm transition ${tab === id ? "border-blood text-ink" : "border-transparent text-muted hover:text-ink"}`}>{label}</button>
         ))}
       </div>
       <div key={tab} id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="fade flex min-h-0 flex-1 flex-col">{tab === "transcript" && <TranscriptPanel meetingId={meetingId} userName={userName} />}

@@ -3,6 +3,7 @@ import { SAMPLE } from "@/data/sample";
 import { summarize } from "@/lib/summarize";
 import { fmt, btn, btn2 } from "@/lib/ui";
 import { PLANS } from "@/lib/plans";
+import { Pumpkin } from "@/components/BloodVeil";
 
 const entries = SAMPLE.map((e) => ({ ...e, meetingId: "landing", source: "sample" as const }));
 const sum = summarize("landing", entries);
@@ -27,8 +28,8 @@ export default function Home() {
 
       <section className="mx-auto grid min-h-[88svh] max-w-6xl items-center gap-12 px-6 pb-24 pt-12 lg:grid-cols-[1fr_1.05fr]">
         <div data-enter>
-          <p className="text-xs uppercase tracking-[0.24em] text-muted">Kiroween 2026 prototype</p>
-          <h1 className="mt-4 font-display text-5xl leading-[1.05] md:text-6xl glow">Every meeting leaves a trace.</h1>
+          <p className="text-xs uppercase tracking-[0.24em] text-muted">Kiroween 2026 · Halloween build</p>
+          <h1 className="blood-heading mt-4 font-display text-5xl leading-[1.05] md:text-6xl">Every meeting leaves a trace.</h1>
           <p className="mt-6 max-w-md text-lg text-muted">Frankenstein listens, recovers the decisions and action items, and reads the meeting back to you.</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link className={btn} href="/signup">Open the demo</Link>
@@ -119,7 +120,7 @@ export default function Home() {
 
       <footer className="border-t border-line px-6 py-8 text-sm text-muted">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2">
-          <span className="mr-auto font-display text-ink">Frankenstein</span>
+          <span className="mr-auto flex items-center gap-2 font-display text-ink"><Pumpkin size={24} />Frankenstein</span>
           <Link className="link" href="/features">Features</Link>
           <Link className="link" href="/pricing">Pricing</Link>
           <Link className="link" href="/login">Log in</Link>

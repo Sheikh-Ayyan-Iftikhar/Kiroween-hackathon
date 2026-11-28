@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Frankie } from "./Frankie";
+import { Pumpkin } from "./BloodVeil";
 
 export function Awakening() {
   const [phase, setPhase] = useState(0);
@@ -41,6 +42,9 @@ export function Awakening() {
         <p className="mt-2 text-sm text-muted fade">BUT SINCE YOU ARE...</p>
       )}
       <button onClick={finish} className="absolute bottom-8 right-8 text-xs text-muted underline">Skip</button>
+      <div className="absolute bottom-8 left-8 opacity-80">
+        <Pumpkin size={36} />
+      </div>
     </div>
   );
 }

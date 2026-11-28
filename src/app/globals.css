@@ -61,7 +61,7 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: 45;
   opacity: 0.035;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.9'/></svg>");
@@ -79,13 +79,13 @@ body::before {
 
 /* Hover micro-animations */
 .surface { transition: border-color 0.2s, transform 0.2s; }
-.surface:hover { border-color: rgba(167, 139, 250, 0.35); }
+.surface:hover { border-color: rgba(196, 61, 79, 0.45); }
 a.link { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-line); transition: text-decoration-color 0.15s; }
-a.link:hover { text-decoration-color: var(--color-spectral); }
+a.link:hover { text-decoration-color: var(--color-blood); }
 
 /* Lift for linked cards */
 .link-card { transition: transform 0.2s ease, border-color 0.2s; }
-.link-card:hover { transform: translateY(-2px); border-color: rgba(167, 139, 250, 0.4); }
+.link-card:hover { transform: translateY(-2px); border-color: rgba(196, 61, 79, 0.45); }
 
 /* Photo zoom inside frame */
 .photo-zoom { overflow: hidden; }
@@ -113,8 +113,80 @@ h1, h2 { letter-spacing: 0.01em; }
 .glow { text-shadow: 0 0 24px rgba(167, 139, 250, 0.35); }
 .flicker { animation: flicker 7s infinite; }
 
+/* Halloween blood layer */
+.blood-drip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+.blood-drip svg { width: 100%; height: 100%; display: block; }
+.drip-mobile { display: none; }
+@media (max-width: 640px) {
+  .blood-drip { height: 86px; }
+  .drip-wide { display: none; }
+  .drip-mobile { display: block; }
+}
+.blood-splatter {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(143, 29, 44, 0.55) 0 2px, transparent 3px),
+    radial-gradient(circle at 14% 22%, rgba(196, 61, 79, 0.4) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 88% 74%, rgba(143, 29, 44, 0.45) 0 2.5px, transparent 4px),
+    radial-gradient(circle at 92% 70%, rgba(196, 61, 79, 0.35) 0 1px, transparent 2.5px),
+    radial-gradient(circle at 72% 12%, rgba(143, 29, 44, 0.35) 0 1.5px, transparent 3px);
+  background-size: 100% 100%;
+}
+.blood-underline {
+  background-image: linear-gradient(90deg, transparent, rgba(196, 61, 79, 0.7), transparent);
+  height: 1px;
+}
+
+/* Keep the page above the fixed veil so blood never sits on the words. */
+main { position: relative; z-index: 1; }
+
+/* Blood-tinted display headings */
+.blood-heading {
+  background: linear-gradient(180deg, #f2ece2 0%, #e8e2d8 48%, #c43d4f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(196, 61, 79, 0.16));
+}
+
+/* Bats crossing the dark, far behind the content */
+.bats { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bat { position: absolute; left: 0; animation-name: bat-fly; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes bat-fly {
+  0% { transform: translate(-8vw, 0) rotate(-4deg); }
+  50% { transform: translate(54vw, -2vh) rotate(3deg); }
+  100% { transform: translate(116vw, 1vh) rotate(-2deg); }
+}
+
+/* Jack-o'-lantern mark */
+.pumpkin {
+  filter: drop-shadow(0 0 6px rgba(244, 166, 58, 0.35));
+  animation: candle 3.4s ease-in-out infinite;
+}
+@keyframes candle {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(244, 166, 58, 0.3)); }
+  40% { filter: drop-shadow(0 0 11px rgba(244, 166, 58, 0.55)); }
+  55% { filter: drop-shadow(0 0 7px rgba(244, 166, 58, 0.4)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .bats { display: none; }
+  .pumpkin { animation: none; }
 }
 
 html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+html[data-motion="off"] .bats { display: none; }

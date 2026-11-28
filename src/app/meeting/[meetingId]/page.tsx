@@ -38,15 +38,15 @@ export default function Room() {
     <Shell>
       <header className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="mr-auto min-w-0">
-          <h1 className="truncate font-display text-2xl">{meeting.title}</h1>
+          <h1 className="blood-heading truncate font-display text-2xl">{meeting.title}</h1>
           <p className="mt-0.5 flex items-center gap-2 text-sm text-muted"><span className={`size-2 rounded-full ${live ? "bg-ok" : "bg-muted"}`} aria-hidden />{meeting.status} · {meeting.durationMin} min · ID {meeting.id}</p>
         </div>
         <span className="rounded-md border border-spectral/30 px-2.5 py-1 text-xs text-spectral">Demo room: other participants, camera and screen share are simulated</span>
       </header>
       {live && (
-        <div className="mb-4 flex items-center gap-3 rounded-md border border-toxic/30 bg-toxic/5 px-3 py-2">
+        <div className="mb-4 flex items-center gap-3 rounded-md border border-blood/40 bg-blood/5 px-3 py-2">
           <Frankie mood="thinking" size={36} />
-          <span className="font-mono text-xs tracking-[0.2em] text-toxic">EXPERIMENT IN PROGRESS</span>
+          <span className="font-mono text-xs tracking-[0.2em] text-blood">EXPERIMENT IN PROGRESS</span>
         </div>
       )}
       {share && <p role="status" className="mb-3 rounded-md border border-line bg-obsidian px-3 py-2 text-sm text-muted">Screen share is on (simulated). Nothing is captured or sent.</p>}
@@ -56,7 +56,7 @@ export default function Room() {
             {people.map((p) => {
               const on = speaking === p.n;
               return (
-                <li key={p.n} className={`surface relative flex aspect-video items-center justify-center overflow-hidden transition-shadow duration-200 ${on ? "ring-2 ring-spectral" : ""}`}>
+                <li key={p.n} className={`surface relative flex aspect-video items-center justify-center overflow-hidden transition-shadow duration-200 ${on ? "ring-2 ring-blood" : ""}`}>
                   {p.cam && <div className="absolute inset-0 bg-gradient-to-br from-elevated to-void" aria-hidden />}
                   <span className="relative flex size-16 items-center justify-center rounded-full border border-line bg-elevated font-display text-2xl">{p.n[0]}</span>
                   {p.cam && <span className="absolute right-3 top-3 text-[11px] text-muted">Simulated camera</span>}

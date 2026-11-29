@@ -4,7 +4,7 @@ This folder follows the Scene Reference Guide (`Assets/Scene Reference Guide.md`
 
 ## Structure
 
-- `ghosts/` - User-added ghost face images used by atmospheric scares (PNG/WebP). Current files: `Ghost Woman.png`, `ghost anothe woman.png`, `Victorian Elder.png`.
+- `ghosts/` - User-added ghost face images used by atmospheric scares (PNG/WebP). Current files: `ghost-woman.png`, `ghost-another-woman.png`, `victorian-elder.png`.
 - `environments/` - Scene backgrounds/environments (WebP preferred)
   - `mansion-exterior.webp`
   - `entrance-hall.webp`

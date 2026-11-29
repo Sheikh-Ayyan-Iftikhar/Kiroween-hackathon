@@ -30,6 +30,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="page-type" content="software" />
         <meta name="site-kind" content="software" />
+        <link rel="preload" as="image" href="/assets/horror/ghosts/ghost-woman.png" />
+        <link rel="preload" as="image" href="/assets/horror/ghosts/ghost-another-woman.png" />
+        <link rel="preload" as="image" href="/assets/horror/ghosts/victorian-elder.png" />
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-elevated focus:px-4 focus:py-2">

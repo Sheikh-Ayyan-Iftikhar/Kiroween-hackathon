@@ -133,6 +133,8 @@ function ScareVisual({
       alt=""
       aria-hidden="true"
       draggable={false}
+      decoding="async"
+      loading="eager"
       className={`scare-asset-img ${className}`.trim()}
       onError={() => {
         if (idx < srcs.length - 1) setIdx(idx + 1);

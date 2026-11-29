@@ -77,9 +77,9 @@ export function MansionEntry() {
       </header>
 
       <div className={`entry-copy ${entering ? "is-entering" : ""}`}>
-        <p className="entry-eyebrow">Kiroween 2026 · An AI meeting house</p>
+        <p className="entry-eyebrow">Kiroween 2026 · AI meeting intelligence</p>
         <h1 className="entry-title">Frankenstein</h1>
-        <p className="entry-sub">Enter the Mansion. Face the Unknown.</p>
+        <p className="entry-sub">Turn meetings into transcripts, decisions, and action items — inside a haunted mansion.</p>
         <div className="entry-actions">
           <button type="button" className="entry-enter" onClick={enter} disabled={entering}>
             {entering ? "The gate is open…" : "Enter the Mansion"}

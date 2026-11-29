@@ -6,6 +6,7 @@ import { initAudio, setAudioMuted, startAmbient, stopAmbient } from "@/lib/mansi
 import dynamic from "next/dynamic";
 import { CanvasGuard } from "./CanvasGuard";
 import { ScareOverlay } from "./ScareOverlay";
+import { ENVIRONMENTS } from "@/lib/horror-assets";
 
 const MansionCanvas = dynamic(() => import("./MansionCanvas").then((m) => m.MansionCanvas), { ssr: false });
 
@@ -140,7 +141,7 @@ export function MansionJourney() {
     <section id="mansion-journey" ref={ref} className="mansion-journey" aria-label="Explore the mansion">
       {active && (
         <div className="journey-canvas" aria-hidden="true">
-          <CanvasGuard label="journey">
+          <CanvasGuard label="journey" background={ENVIRONMENTS["mansion-exterior"]}>
             <MansionCanvas variant="journey" />
           </CanvasGuard>
         </div>

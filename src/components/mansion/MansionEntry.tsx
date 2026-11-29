@@ -7,6 +7,7 @@ import { CanvasGuard } from "./CanvasGuard";
 const MansionCanvas = dynamic(() => import("./MansionCanvas").then((m) => m.MansionCanvas), { ssr: false });
 import { useMansion } from "@/lib/mansion-store";
 import { initAudio, playGate, setAudioMuted, startAmbient } from "@/lib/mansion-audio";
+import { ENVIRONMENTS } from "@/lib/horror-assets";
 
 export function MansionEntry() {
   const [entering, setEntering] = useState(false);
@@ -45,7 +46,7 @@ export function MansionEntry() {
     <section className="mansion-entry" aria-label="The Frankenstein mansion">
       {!gone && (
         <div className="mansion-canvas" aria-hidden="true">
-          <CanvasGuard label="entry">
+          <CanvasGuard label="entry" background={ENVIRONMENTS["mansion-exterior"]}>
             <MansionCanvas variant="entry" entering={entering} />
           </CanvasGuard>
         </div>

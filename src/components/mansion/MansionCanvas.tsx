@@ -1,8 +1,9 @@
 "use client";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { useMansion } from "@/lib/mansion-store";
+import { GHOST_ASSETS } from "@/lib/horror-assets";
 
 type Variant = "entry" | "journey" | "meeting";
 
@@ -585,21 +586,42 @@ function Portrait({
   position,
   rotation,
   featured = false,
+  src,
 }: {
   position: [number, number, number];
   rotation: [number, number, number];
   featured?: boolean;
+  src?: string;
 }) {
   const terror = useMansion((s) => featured && s.fired.includes("portrait"));
-  const map = useMemo(() => portraitTexture(terror), [terror]);
+  const procedural = useMemo(() => portraitTexture(terror), [terror]);
+  const [photo, setPhoto] = useState<THREE.Texture | null>(null);
   const group = useRef<THREE.Group>(null!);
   const pupils = useRef<THREE.Group>(null!);
+
+  useEffect(() => {
+    if (!src) { setPhoto(null); return; }
+    const loader = new THREE.TextureLoader();
+    let alive = true;
+    loader.load(
+      src,
+      (t) => { if (alive) { t.colorSpace = THREE.SRGBColorSpace; setPhoto(t); } },
+      undefined,
+      () => { if (alive) setPhoto(null); },
+    );
+    return () => { alive = false; };
+  }, [src]);
+
   useFrame((state) => {
     if (!group.current || !pupils.current) return;
     const local = group.current.worldToLocal(state.camera.position.clone());
     pupils.current.position.x = THREE.MathUtils.clamp(local.x * 0.022, -0.032, 0.032);
     pupils.current.position.y = THREE.MathUtils.clamp(local.y * 0.018, -0.024, 0.024);
   });
+
+  const map = photo ?? procedural;
+  const showPupils = !photo;
+
   return (
     <group ref={group} position={position} rotation={rotation}>
       <mesh>
@@ -608,26 +630,35 @@ function Portrait({
       </mesh>
       <mesh position={[0, 0, 0.071]}>
         <planeGeometry args={[1.14, 1.54]} />
-        <meshStandardMaterial map={map} roughness={0.92} emissive="#0b0709" emissiveIntensity={0.35} />
+        <meshStandardMaterial
+          map={map}
+          roughness={photo ? 0.82 : 0.92}
+          emissive={terror ? "#2a080c" : "#0b0709"}
+          emissiveIntensity={terror ? 0.55 : 0.35}
+        />
       </mesh>
-      <mesh position={[-0.21, 0.1, 0.1]}>
-        <sphereGeometry args={[0.048, 10, 10]} />
-        <meshBasicMaterial color="#efe6d6" />
-      </mesh>
-      <mesh position={[0.21, 0.1, 0.1]}>
-        <sphereGeometry args={[0.048, 10, 10]} />
-        <meshBasicMaterial color="#efe6d6" />
-      </mesh>
-      <group ref={pupils} position={[0, 0.1, 0.135]}>
-        <mesh position={[-0.21, 0, 0]}>
-          <sphereGeometry args={[0.023, 8, 8]} />
-          <meshBasicMaterial color={terror ? "#c43d4f" : "#140508"} />
-        </mesh>
-        <mesh position={[0.21, 0, 0]}>
-          <sphereGeometry args={[0.023, 8, 8]} />
-          <meshBasicMaterial color={terror ? "#c43d4f" : "#140508"} />
-        </mesh>
-      </group>
+      {showPupils && (
+        <>
+          <mesh position={[-0.21, 0.1, 0.1]}>
+            <sphereGeometry args={[0.048, 10, 10]} />
+            <meshBasicMaterial color="#efe6d6" />
+          </mesh>
+          <mesh position={[0.21, 0.1, 0.1]}>
+            <sphereGeometry args={[0.048, 10, 10]} />
+            <meshBasicMaterial color="#efe6d6" />
+          </mesh>
+          <group ref={pupils} position={[0, 0.1, 0.135]}>
+            <mesh position={[-0.21, 0, 0]}>
+              <sphereGeometry args={[0.023, 8, 8]} />
+              <meshBasicMaterial color={terror ? "#c43d4f" : "#140508"} />
+            </mesh>
+            <mesh position={[0.21, 0, 0]}>
+              <sphereGeometry args={[0.023, 8, 8]} />
+              <meshBasicMaterial color={terror ? "#c43d4f" : "#140508"} />
+            </mesh>
+          </group>
+        </>
+      )}
     </group>
   );
 }
@@ -712,10 +743,10 @@ function Corridor() {
           ))}
         </group>
       ))}
-      <Portrait position={[-3.39, 2.35, -12]} rotation={[0, Math.PI / 2, 0]} />
-      <Portrait position={[3.39, 2.35, -15]} rotation={[0, -Math.PI / 2, 0]} featured />
+      <Portrait position={[-3.39, 2.35, -12]} rotation={[0, Math.PI / 2, 0]} src={GHOST_ASSETS["ghost-another-woman"]} />
+      <Portrait position={[3.39, 2.35, -15]} rotation={[0, -Math.PI / 2, 0]} featured src={GHOST_ASSETS["victorian-elder"]} />
       <Portrait position={[-3.39, 2.35, -19]} rotation={[0, Math.PI / 2, 0]} />
-      <Portrait position={[3.39, 2.35, -23]} rotation={[0, -Math.PI / 2, 0]} />
+      <Portrait position={[3.39, 2.35, -23]} rotation={[0, -Math.PI / 2, 0]} src={GHOST_ASSETS["ghost-woman"]} />
       <Portrait position={[-3.39, 2.35, -27]} rotation={[0, Math.PI / 2, 0]} />
       <Sconce position={[-3.38, 2.5, -10.5]} rotation={[0, Math.PI / 2, 0]} />
       <Sconce position={[3.38, 2.5, -21.5]} rotation={[0, -Math.PI / 2, 0]} red />
@@ -799,13 +830,18 @@ function Gallery() {
         <planeGeometry args={[2.2, 11]} />
         <meshStandardMaterial color="#3a0d18" roughness={1} />
       </mesh>
-      {[-32, -35, -38, -41].map((z) => (
-        <group key={z}>
-          <Portrait position={[-5.38, 2.5, z]} rotation={[0, Math.PI / 2, 0]} />
-          <Portrait position={[5.38, 2.5, z]} rotation={[0, -Math.PI / 2, 0]} />
+      {[
+        { z: -32, l: GHOST_ASSETS["ghost-woman"], r: undefined },
+        { z: -35, l: undefined, r: GHOST_ASSETS["victorian-elder"] },
+        { z: -38, l: GHOST_ASSETS["ghost-another-woman"], r: undefined },
+        { z: -41, l: undefined, r: GHOST_ASSETS["ghost-woman"] },
+      ].map((p) => (
+        <group key={p.z}>
+          <Portrait position={[-5.38, 2.5, p.z]} rotation={[0, Math.PI / 2, 0]} src={p.l} />
+          <Portrait position={[5.38, 2.5, p.z]} rotation={[0, -Math.PI / 2, 0]} src={p.r} />
         </group>
       ))}
-      <Portrait position={[0, 2.6, -41.9]} rotation={[0, 0, 0]} featured />
+      <Portrait position={[0, 2.6, -41.9]} rotation={[0, 0, 0]} featured src={GHOST_ASSETS["victorian-elder"]} />
       <Chandelier position={[0, 4.2, -36]} />
       <FlickerLight position={[0, 3.8, -38]} red />
       <BloodDecal position={[0.5, 0.035, -34]} scale={1.2} />
@@ -1194,33 +1230,72 @@ function ShadowBehind() {
   const scare = useMansion((s) => s.scare);
   const active = scare?.id === "shadow";
   const group = useRef<THREE.Group>(null!);
-  useFrame((state) => {
-    if (!group.current) return;
+  const start = useRef(0);
+  const [tex, setTex] = useState<THREE.Texture | null>(null);
+
+  useEffect(() => {
+    if (!active) return;
+    start.current = 0;
+    const loader = new THREE.TextureLoader();
+    let alive = true;
+    loader.load(
+      GHOST_ASSETS["ghost-another-woman"],
+      (t) => { if (alive) { t.colorSpace = THREE.SRGBColorSpace; setTex(t); } },
+      undefined,
+      () => { if (alive) setTex(null); },
+    );
+    return () => { alive = false; };
+  }, [active, scare?.nonce]);
+
+  useFrame((state, delta) => {
+    if (!group.current || !active) return;
+    if (start.current === 0) start.current = state.clock.elapsedTime;
+    const t = (state.clock.elapsedTime - start.current) / 2.2;
+    const p = THREE.MathUtils.clamp(t, 0, 1);
     const z = useMansion.getState().progress * -68 - 2;
-    group.current.position.z = z + 3.4;
-    group.current.position.x = 0.9;
+    // Pass in front of the player, slightly ahead, crossing left->right.
+    group.current.position.z = z - 2.8 - p * 1.2;
+    group.current.position.x = THREE.MathUtils.lerp(-3.2, 3.2, p);
+    group.current.position.y = 0;
     group.current.rotation.y = Math.PI;
-    group.current.position.y = Math.sin(state.clock.elapsedTime * 2) * 0.02;
+    const fade = p < 0.12 ? p / 0.12 : p > 0.82 ? (1 - p) / 0.18 : 1;
+    group.current.visible = fade > 0.01;
+    group.current.traverse((obj) => {
+      const mat = (obj as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+      if (!mat) return;
+      const mats = Array.isArray(mat) ? mat : [mat];
+      mats.forEach((m) => { if ("opacity" in m) { m.transparent = true; (m as THREE.MeshBasicMaterial).opacity = 0.82 * fade; } });
+    });
   });
+
   if (!active) return null;
   return (
     <group ref={group}>
-      <mesh position={[0, 1.1, 0]}>
-        <capsuleGeometry args={[0.28, 1.1, 4, 8]} />
-        <meshBasicMaterial color="#020103" />
-      </mesh>
-      <mesh position={[0, 2.1, 0]}>
-        <sphereGeometry args={[0.24, 12, 12]} />
-        <meshBasicMaterial color="#020103" />
-      </mesh>
-      <mesh position={[-0.34, 1.2, 0]} rotation={[0, 0, 0.4]}>
-        <capsuleGeometry args={[0.07, 0.8, 4, 8]} />
-        <meshBasicMaterial color="#020103" />
-      </mesh>
-      <mesh position={[0.34, 1.2, 0]} rotation={[0, 0, -0.4]}>
-        <capsuleGeometry args={[0.07, 0.8, 4, 8]} />
-        <meshBasicMaterial color="#020103" />
-      </mesh>
+      {tex ? (
+        <mesh position={[0, 2.15, 0]}>
+          <planeGeometry args={[2.6, 4.2]} />
+          <meshBasicMaterial map={tex} transparent opacity={0.85} color="#1a0d10" depthWrite={false} />
+        </mesh>
+      ) : (
+        <>
+          <mesh position={[0, 1.1, 0]}>
+            <capsuleGeometry args={[0.28, 1.1, 4, 8]} />
+            <meshBasicMaterial color="#020103" transparent opacity={0.85} />
+          </mesh>
+          <mesh position={[0, 2.1, 0]}>
+            <sphereGeometry args={[0.24, 12, 12]} />
+            <meshBasicMaterial color="#020103" transparent opacity={0.85} />
+          </mesh>
+          <mesh position={[-0.34, 1.2, 0]} rotation={[0, 0, 0.4]}>
+            <capsuleGeometry args={[0.07, 0.8, 4, 8]} />
+            <meshBasicMaterial color="#020103" transparent opacity={0.85} />
+          </mesh>
+          <mesh position={[0.34, 1.2, 0]} rotation={[0, 0, -0.4]}>
+            <capsuleGeometry args={[0.07, 0.8, 4, 8]} />
+            <meshBasicMaterial color="#020103" transparent opacity={0.85} />
+          </mesh>
+        </>
+      )}
     </group>
   );
 }

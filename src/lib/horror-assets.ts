@@ -1,8 +1,9 @@
 export const HORROR_ASSET_ROOT = "/assets/horror";
 export const GHOST_ASSETS = {
-  "ghost-woman": `${HORROR_ASSET_ROOT}/ghosts/ghost-woman.png`,
-  "ghost-another-woman": `${HORROR_ASSET_ROOT}/ghosts/ghost-another-woman.png`,
-  "victorian-elder": `${HORROR_ASSET_ROOT}/ghosts/victorian-elder.png`,
+  "ghost-woman": `${HORROR_ASSET_ROOT}/ghosts/ghost-woman.webp`,
+  "ghost-another-woman": `${HORROR_ASSET_ROOT}/ghosts/ghost-another-woman.webp`,
+  "victorian-elder": `${HORROR_ASSET_ROOT}/ghosts/victorian-elder.webp`,
+  "horror-doll": `${HORROR_ASSET_ROOT}/ghosts/horror-doll.webp`,
 } as const;
 
 export type GhostAssetId = keyof typeof GHOST_ASSETS;

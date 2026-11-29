@@ -26,12 +26,12 @@ const SCARE_TO_CHARACTER: Record<ScareId, HorrorCharacterId> = {
 
 // Prefer real ghost images the user added; fall back to guide prank/character assets, then SVG.
 const SCARE_GHOSTS: Record<ScareId, GhostAssetId[]> = {
-  "sudden-face": ["ghost-woman"],
-  portrait: ["victorian-elder"],
+  "sudden-face": ["ghost-woman", "horror-doll"],
+  portrait: ["victorian-elder", "horror-doll"],
   shadow: ["ghost-another-woman"],
-  flicker: ["ghost-woman", "ghost-another-woman"],
+  flicker: ["horror-doll", "ghost-woman"],
   door: ["victorian-elder", "ghost-another-woman"],
-  final: ["ghost-woman", "victorian-elder", "ghost-another-woman"],
+  final: ["ghost-woman", "victorian-elder", "horror-doll", "ghost-another-woman"],
 };
 
 function Face({ final = false, kind = "wraith" }: { final?: boolean; kind?: FaceKind }) {

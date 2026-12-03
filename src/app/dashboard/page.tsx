@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Shell, PageTitle, Empty } from "@/components/layout/Shell";
 import { Row } from "@/components/meeting/Row";
 import { useApp } from "@/stores/app-store";
@@ -8,22 +9,85 @@ import { useMeta } from "@/stores/meta-store";
 import { useToast } from "@/stores/toast-store";
 import { btn, btn2, field } from "@/lib/ui";
 import { Frankie } from "@/components/Frankie";
+import { apiListMeetings, apiCreateMeeting, apiJoinMeeting, BackendMeeting } from "@/lib/meetings-api";
+import type { Meeting } from "@/types";
+
+function backendToFrontend(bm: BackendMeeting): Meeting {
+  let status: Meeting["status"] = "upcoming";
+  if (bm.status === "live") status = "live";
+  else if (bm.status === "ended") status = "past";
+  else if (bm.status === "cancelled") status = "cancelled";
+  else if (bm.status === "scheduled") status = "upcoming";
+
+  return {
+    id: bm.id,
+    title: bm.title,
+    description: `Host: ${bm.host_name} | Report: ${bm.report_status}`,
+    startsAt: bm.started_at || bm.created_at,
+    durationMin: 30,
+    type: "other",
+    privacy: "invite-only",
+    aiAssistant: true,
+    hostId: bm.host_name,
+    participantIds: bm.participants,
+    status,
+  };
+}
 
 export default function Dashboard() {
-  const { meetings, summaries, transcripts, addMeeting } = useApp();
+  const router = useRouter();
+  const { meetings, summaries, transcripts, addMeeting, setStatus } = useApp();
   const user = useAuth((s) => s.user);
   const { meetingLimit } = useMeta((s) => s.settings);
   const aiDefault = useMeta((s) => s.prefs.aiDefault);
   const push = useToast((s) => s.push);
   const [q, setQ] = useState(""); const [f, setF] = useState("all");
   const [title, setTitle] = useState(""); const [when, setWhen] = useState(""); const [dur, setDur] = useState(30); const [ai, setAi] = useState(aiDefault);
-  const create = (instant: boolean) => {
+
+  // Sync meetings from backend on mount
+  useEffect(() => {
+    apiListMeetings()
+      .then((res) => {
+        const mapped = res.map(backendToFrontend);
+        // Replace or merge meetings in store
+        mapped.forEach((m) => {
+          const exists = meetings.find((x) => x.id === m.id);
+          if (!exists) addMeeting(m);
+          else setStatus(m.id, m.status);
+        });
+      })
+      .catch(() => {
+        // Fallback to local store if backend is unreachable
+      });
+  }, []);
+
+  const create = async (instant: boolean) => {
     if (!user || (!instant && !title.trim())) return;
     if (meetings.length >= meetingLimit) return push(`Meeting limit reached (${meetingLimit}). An admin can raise it in platform settings.`);
-    const id = `m-${Math.random().toString(36).slice(2, 8)}`;
-    addMeeting({ id, title: title.trim() || "Instant meeting", description: "", startsAt: instant || !when ? new Date().toISOString() : new Date(when).toISOString(), durationMin: dur, type: "other", privacy: "invite-only", aiAssistant: ai, hostId: user.id, participantIds: [], status: instant ? "live" : "upcoming" });
-    push(instant ? "Instant meeting started" : "Meeting created"); setTitle(""); setWhen("");
+    
+    try {
+      const meetingTitle = title.trim() || (instant ? "Instant meeting" : "Scheduled meeting");
+      const bm = await apiCreateMeeting(meetingTitle, user.name);
+      const frontendMeeting = backendToFrontend(bm);
+      addMeeting(frontendMeeting);
+
+      if (instant) {
+        await apiJoinMeeting(bm.id, user.name);
+        push("Instant meeting started");
+        router.push(`/meeting/${bm.id}`);
+      } else {
+        push("Meeting created successfully on backend");
+        setTitle(""); setWhen("");
+      }
+    } catch (err) {
+      push("Failed to connect to meeting backend. Created locally.");
+      const id = `m-${Math.random().toString(36).slice(2, 8)}`;
+      addMeeting({ id, title: title.trim() || "Instant meeting", description: "", startsAt: instant || !when ? new Date().toISOString() : new Date(when).toISOString(), durationMin: dur, type: "other", privacy: "invite-only", aiAssistant: ai, hostId: user.id, participantIds: [], status: instant ? "live" : "upcoming" });
+      if (instant) router.push(`/meeting/${id}`);
+      setTitle(""); setWhen("");
+    }
   };
+
   const shown = meetings.filter((m) => m.title.toLowerCase().includes(q.toLowerCase()) && (f === "all" || m.status === f));
   const upcoming = shown.filter((m) => m.status === "upcoming" || m.status === "live");
   const recent = shown.filter((m) => m.status === "past" || m.status === "cancelled");
